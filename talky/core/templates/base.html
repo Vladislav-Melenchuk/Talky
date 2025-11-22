@@ -1,0 +1,43 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Talky{% endblock %}</title>
+    <link rel="stylesheet" href="{% static 'core/css/styles.css' %}">
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container header-container">
+            <h1 class="logo">Talky</h1>
+
+            <nav class="nav-center">
+                <ul>
+                    <li><a href="/">Главная</a></li>
+                    <li><a href="/chat">Чат</a></li>
+                    <li><a href="/profile">Профиль</a></li>
+                </ul>
+            </nav>
+
+            <div class="login-btn">
+                <a href="/login">Войти</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Content -->
+    <main>
+        {% block content %}{% endblock %}
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <p>&copy; 2025 Talky. Все права защищены.</p>
+        </div>
+    </footer>
+</body>
+</html>
