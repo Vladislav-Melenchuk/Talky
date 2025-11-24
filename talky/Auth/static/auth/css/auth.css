@@ -1,0 +1,138 @@
+/* Fullscreen layout */
+.auth-fullscreen {
+    display: flex;
+    height: 100vh;
+    overflow: hidden;
+}
+
+/* Левая часть */
+.auth-left {
+    flex: 1;
+    padding: 4rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    color: white;
+    background: linear-gradient(135deg, #B8A2FF, #FBC6FF);
+    animation: fadeInLeft 1s ease;
+}
+
+/* Анимация текста */
+.animated-text {
+    opacity: 0;
+    animation: fadeUp 1s forwards;
+}
+.animated-text:nth-child(1) { animation-delay: 0.2s; }
+.animated-text:nth-child(2) { animation-delay: 0.5s; }
+
+/* Правая часть - форма */
+.auth-right {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 2rem;
+    background: #FFFFFF;
+}
+
+/* Большая форма */
+.auth-box {
+    width: 90%;
+    max-width: 600px;
+    padding: 3.5rem;
+    border-radius: 25px;
+    box-shadow: 0 15px 40px rgba(0,0,0,0.15);
+    background: #FFFFFF;
+}
+
+/* Tabs */
+.tabs {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 2rem;
+}
+.tab {
+    flex: 1;
+    margin: 0 0.5rem;
+    padding: 0.9rem;
+    border: none;
+    border-radius: 12px;
+    background: #F3F0FF;
+    color: #6D6D6D;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+.tab.active {
+    background: #8B5CF6;
+    color: white;
+    box-shadow: 0 6px 20px rgba(139,92,246,0.3);
+}
+
+/* Tab content - анимация */
+.tab-content {
+    opacity: 0;
+    transform: translateX(50px);
+    transition: opacity 0.3s ease, transform 0.3s ease;
+    height: 0;
+    overflow: hidden;
+}
+.tab-content.active {
+    opacity: 1;
+    transform: translateX(0);
+    height: auto;
+}
+.tab-content.fadeIn {
+    animation: fadeInForm 0.3s forwards;
+}
+.tab-content.fadeOut {
+    animation: fadeOutForm 0.3s forwards;
+}
+
+/* Input */
+.input-group { margin-bottom: 1.5rem; }
+.input-group label { display: block; font-weight: 500; margin-bottom: 0.5rem; }
+.input-group input {
+    width: 100%;
+    padding: 1rem;
+    border-radius: 12px;
+    border: 1px solid #DDD;
+    font-size: 1rem;
+    transition: all 0.3s ease;
+}
+.input-group input:focus {
+    border-color: #8B5CF6;
+    box-shadow: 0 0 10px rgba(139,92,246,0.25);
+}
+
+/* Submit button */
+.submit-btn {
+    width: 100%;
+    padding: 1.2rem;
+    border-radius: 12px;
+    border: none;
+    background: #8B5CF6;
+    color: white;
+    font-size: 1.1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+.submit-btn:hover {
+    background: #A78BFA;
+    transform: translateY(-3px);
+}
+
+/* Анимации */
+@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+@keyframes fadeUp { from { opacity: 0; transform: translateY(20px);} to { opacity: 1; transform: translateY(0);} }
+@keyframes fadeInLeft { from { opacity: 0; transform: translateX(-50px);} to { opacity: 1; transform: translateX(0);} }
+@keyframes fadeInForm { from { opacity: 0; transform: translateX(50px);} to { opacity: 1; transform: translateX(0);} }
+@keyframes fadeOutForm { from { opacity: 1; transform: translateX(0);} to { opacity: 0; transform: translateX(-50px);} }
+
+/* Responsive */
+@media(max-width: 900px){
+    .auth-fullscreen { flex-direction: column; }
+    .auth-left { height: 30vh; text-align: center; padding: 2rem; }
+    .auth-box { max-width: 90%; padding: 2rem; }
+}
