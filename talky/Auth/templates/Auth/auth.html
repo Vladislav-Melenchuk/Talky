@@ -1,0 +1,86 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Авторизация - Talky{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'auth/css/auth.css' %}">
+{% endblock %}
+
+{% block content %}
+<div class="auth-fullscreen">
+    <!-- Левая часть с текстом -->
+    <div class="auth-left">
+        <h1 class="animated-text">Добро пожаловать 👋</h1>
+        <p class="animated-text">Присоединяйся к Talky — общайся и делись моментами.</p>
+    </div>
+
+    <!-- Правая часть с формой -->
+    <div class="auth-right">
+        <div class="auth-box">
+            <!-- Tabs -->
+            <div class="tabs">
+                <button class="tab active" onclick="switchTab('login')">Вход</button>
+                <button class="tab" onclick="switchTab('register')">Регистрация</button>
+            </div>
+
+            <!-- Login -->
+            <div id="login" class="tab-content active">
+                <div class="form-inner">
+                    <div class="input-group">
+                        <label>Email</label>
+                        <input type="email" placeholder="example@mail.com">
+                    </div>
+                    <div class="input-group">
+                        <label>Пароль</label>
+                        <input type="password" placeholder="••••••••">
+                    </div>
+                    <button class="submit-btn">Войти</button>
+                </div>
+            </div>
+
+            <!-- Register -->
+            <div id="register" class="tab-content">
+                <div class="form-inner">
+                    <div class="input-group">
+                        <label>Email</label>
+                        <input type="email" placeholder="example@mail.com">
+                    </div>
+                    <div class="input-group">
+                        <label>Пароль</label>
+                        <input type="password" placeholder="Придумайте пароль">
+                    </div>
+                    <div class="input-group">
+                        <label>Повторите пароль</label>
+                        <input type="password" placeholder="Повторите пароль">
+                    </div>
+                    <button class="submit-btn">Создать аккаунт</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+function switchTab(tab) {
+    const buttons = document.querySelectorAll(".tab");
+    const contents = document.querySelectorAll(".tab-content");
+
+    buttons.forEach(btn => btn.classList.remove("active"));
+
+    const current = document.querySelector(".tab-content.active");
+    if (current) {
+        current.classList.add("fadeOut");
+        current.classList.remove("fadeIn");
+        setTimeout(() => {
+            current.classList.remove("active", "fadeOut");
+
+            const next = document.getElementById(tab);
+            next.classList.add("active", "fadeIn");
+        }, 300);
+    }
+
+    document.querySelector(`[onclick="switchTab('${tab}')"]`).classList.add("active");
+}
+</script>
+{% endblock %}
