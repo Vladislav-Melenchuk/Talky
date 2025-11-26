@@ -1,86 +1,116 @@
-{% extends 'base.html' %}
-{% load static %}
-
-{% block title %}Авторизация - Talky{% endblock %}
-
-{% block extra_css %}
-<link rel="stylesheet" href="{% static 'auth/css/auth.css' %}">
-{% endblock %}
-
-{% block content %}
+{% extends 'base.html' %} {% load static %} {% block title %}Авторизация -
+Talky{% endblock %} {% block extra_css %}
+<link rel="stylesheet" href="{% static 'auth/css/auth.css' %}" />
+{% endblock %} {% block content %}
 <div class="auth-fullscreen">
-    <!-- Левая часть с текстом -->
-    <div class="auth-left">
-        <h1 class="animated-text">Добро пожаловать 👋</h1>
-        <p class="animated-text">Присоединяйся к Talky — общайся и делись моментами.</p>
-    </div>
+  <!-- Левая часть с текстом -->
+  <div class="auth-left">
+    <h1 class="animated-text">Добро пожаловать 👋</h1>
+    <p class="animated-text">
+      Присоединяйся к Talky — общайся и делись моментами.
+    </p>
+  </div>
 
-    <!-- Правая часть с формой -->
-    <div class="auth-right">
-        <div class="auth-box">
-            <!-- Tabs -->
-            <div class="tabs">
-                <button class="tab active" onclick="switchTab('login')">Вход</button>
-                <button class="tab" onclick="switchTab('register')">Регистрация</button>
-            </div>
+  <!-- Правая часть с формой -->
+  <div class="auth-right">
+    <div class="auth-box">
+      <!-- Tabs -->
+      <div class="tabs">
+        <button class="tab active" onclick="switchTab('login')">Вход</button>
+        <button class="tab" onclick="switchTab('register')">Регистрация</button>
+      </div>
 
-            <!-- Login -->
-            <div id="login" class="tab-content active">
-                <div class="form-inner">
-                    <div class="input-group">
-                        <label>Email</label>
-                        <input type="email" placeholder="example@mail.com">
-                    </div>
-                    <div class="input-group">
-                        <label>Пароль</label>
-                        <input type="password" placeholder="••••••••">
-                    </div>
-                    <button class="submit-btn">Войти</button>
-                </div>
+      <!-- Login -->
+      <div id="login" class="tab-content active">
+        <div class="form-inner">
+          <form method="POST" action="{% url 'login' %}">
+            {% csrf_token %}
+            <div class="input-group">
+              <label>Никнейм</label>
+              <input name="username" type="text" placeholder="Ваш ник" />
             </div>
-
-            <!-- Register -->
-            <div id="register" class="tab-content">
-                <div class="form-inner">
-                    <div class="input-group">
-                        <label>Email</label>
-                        <input type="email" placeholder="example@mail.com">
-                    </div>
-                    <div class="input-group">
-                        <label>Пароль</label>
-                        <input type="password" placeholder="Придумайте пароль">
-                    </div>
-                    <div class="input-group">
-                        <label>Повторите пароль</label>
-                        <input type="password" placeholder="Повторите пароль">
-                    </div>
-                    <button class="submit-btn">Создать аккаунт</button>
-                </div>
+            <div class="input-group">
+              <label>Пароль</label>
+              <input name="password" type="password" placeholder="••••••••" />
             </div>
+            <button class="submit-btn">Войти</button>
+          </form>
         </div>
+      </div>
+
+      <!-- Register -->
+      <div id="register" class="tab-content">
+        <div class="form-inner">
+          <div class="input-group">
+            <form method="POST" action="{% url 'register' %}">
+              {% csrf_token %}
+
+              <div class="input-group">
+                <label>Имя</label>
+                <input name="first_name" type="text" required />
+              </div>
+
+              <div class="input-group">
+                <label>Фамилия</label>
+                <input name="last_name" type="text" required />
+              </div>
+
+              <div class="input-group">
+                <label>Никнейм</label>
+                <input name="username" type="text" required />
+              </div>
+
+              <div class="input-group">
+                <label>Email</label>
+                <input name="email" type="email" required />
+              </div>
+
+              <div class="input-group">
+                <label>Дата рождения</label>
+                <input name="birth_date" type="date" />
+              </div>
+
+              <div class="input-group">
+                <label>Пароль</label>
+                <input name="password1" type="password" required />
+              </div>
+
+              <div class="input-group">
+                <label>Повторите пароль</label>
+                <input name="password2" type="password" required />
+              </div>
+
+              <button class="submit-btn">Создать аккаунт</button>
+            </form>
+          </div>
+        </div>
+      </div>
     </div>
-</div>
+  </div>
 
-<script>
-function switchTab(tab) {
-    const buttons = document.querySelectorAll(".tab");
-    const contents = document.querySelectorAll(".tab-content");
+  <script>
+    function switchTab(tab) {
+      const buttons = document.querySelectorAll(".tab");
+      const contents = document.querySelectorAll(".tab-content");
 
-    buttons.forEach(btn => btn.classList.remove("active"));
+      buttons.forEach((btn) => btn.classList.remove("active"));
 
-    const current = document.querySelector(".tab-content.active");
-    if (current) {
+      const current = document.querySelector(".tab-content.active");
+      if (current) {
         current.classList.add("fadeOut");
         current.classList.remove("fadeIn");
         setTimeout(() => {
-            current.classList.remove("active", "fadeOut");
+          current.classList.remove("active", "fadeOut");
 
-            const next = document.getElementById(tab);
-            next.classList.add("active", "fadeIn");
+          const next = document.getElementById(tab);
+          next.classList.add("active", "fadeIn");
         }, 300);
-    }
+      }
 
-    document.querySelector(`[onclick="switchTab('${tab}')"]`).classList.add("active");
-}
-</script>
-{% endblock %}
+      document
+        .querySelector(`[onclick="switchTab('${tab}')"]`)
+        .classList.add("active");
+    }
+  </script>
+  {% endblock %}
+</div>

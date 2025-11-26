@@ -1,0 +1,102 @@
+
+.profile-container {
+    max-width: 600px;
+    margin: 40px auto;
+    background: #F7F7FB;
+    padding: 30px;
+    border-radius: 16px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+}
+
+.profile-header {
+    display: flex;
+    align-items: center;
+    gap: 25px;
+    margin-bottom: 25px;
+}
+
+.avatar-wrapper {
+    flex-shrink: 0;
+}
+
+.avatar {
+    width: 110px;
+    height: 110px;
+    border-radius: 50%;
+    object-fit: cover;
+    background: #fff;
+    border: 3px solid #C4B5FD;
+}
+
+.avatar-placeholder {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 48px;
+    background: #fff;
+}
+
+.profile-info h2 {
+    margin: 0;
+    font-size: 26px;
+    color: #2E2E2E;
+}
+
+.profile-username {
+    color: #8B5CF6;
+    font-weight: 600;
+    margin-top: 4px;
+}
+
+.profile-email {
+    margin-top: 6px;
+    color: #2E2E2E;
+}
+
+.profile-birthdate {
+    margin-top: 6px;
+}
+
+.placeholder {
+    color: #888;
+    font-style: italic;
+}
+
+.profile-actions {
+    margin-top: 30px;
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.btn {
+    display: inline-block;
+    padding: 10px 16px;
+    border-radius: 10px;
+    text-decoration: none;
+    font-weight: 600;
+    transition: 0.2s;
+}
+
+.primary-btn {
+    background: #8B5CF6;
+    color: white;
+}
+
+.primary-btn:hover {
+    background: #7445E9;
+}
+
+.secondary-btn {
+    background: #EAE8FF;
+    color: #2E2E2E;
+}
+
+.secondary-btn:hover {
+    background: #D9D3FF;
+}
+
+.disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
