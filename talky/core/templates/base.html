@@ -8,7 +8,9 @@
 
     <link rel="stylesheet" href="{% static 'core/css/base.css' %}" />
     <link rel="stylesheet" href="{% static 'core/css/layout.css' %}" />
-    <link rel="stylesheet" href="{% static 'UserProfile/css/profile.css' %}">
+    <link rel="stylesheet" href="{% static 'UserProfile/css/profile.css' %}" />
+    <link rel="stylesheet" href="{% static 'css/forum.css' %}">
+
     {% block extra_css %}{% endblock %}
   </head>
   <body>
@@ -17,9 +19,9 @@
         <h1 class="logo">Talky</h1>
         <nav class="nav-center">
           <ul>
-            <li><a href="/">Главная</a></li>
-            <li><a href="/">Чат</a></li>
-            <li><a href="/">О нас</a></li>
+            <li><a href="{% url 'main' %}">Главная</a></li>
+            <li><a href="{% url 'posts_page' %}">Посты</a></li>
+            <li><a href="{% url 'main' %}">О нас</a></li>
           </ul>
         </nav>
         <div class="header-right">
@@ -27,7 +29,7 @@
           <div class="user-menu">
             <div class="user-trigger">
               {{ user.username }}
-              <img src="{% static 'core/img/arrow.svg' %}" />
+              <img src="{% static 'core/img/menu.png' %}" />
             </div>
 
             <div class="dropdown">

@@ -1,0 +1,113 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'core/css/forum.css' %}">
+{% endblock %}
+
+{% block title %}{{ post.title }} — Talky{% endblock %}
+
+{% block content %}
+<div class="container">
+
+  <!-- ===== ПОСТ ===== -->
+  <div class="post-wrapper">
+    <h1 class="post-title">{{ post.title }}</h1>
+
+    <p class="meta">
+      Автор: {{ post.author.username }} |
+      {{ post.created_at|date:"d.m.Y H:i" }} |
+      Категория:
+      <a href="{% url 'category_detail' post.category.slug %}">
+        {{ post.category.title }}
+      </a>
+    </p>
+
+    <div class="post-content">
+      {{ post.text|linebreaks }}
+    </div>
+
+    <div class="post-actions">
+      <form method="post" class="inline-form">
+        {% csrf_token %}
+
+        <!-- Лайк поста -->
+        <button type="submit" name="like_post" class="forum-btn like-btn">
+          ❤ Лайков: {{ post.likes.count }}
+        </button>
+
+        <!-- Удаление поста -->
+        {% if user.is_authenticated %}
+          {% if user == post.author or user.is_staff %}
+            <button type="submit" name="delete_post" class="forum-btn danger-btn">
+              Удалить пост
+            </button>
+          {% endif %}
+        {% endif %}
+      </form>
+    </div>
+  </div>
+
+  <!-- ===== КОММЕНТАРИИ ===== -->
+  <div class="comments-block">
+    <h2>Комментарии ({{ comments|length }})</h2>
+
+    {% for comment in comments %}
+    <div class="comment-card">
+
+      <p class="meta">
+        {{ comment.author.username }} |
+        {{ comment.created_at|date:"d.m.Y H:i" }}
+      </p>
+
+      <p>{{ comment.text|linebreaks }}</p>
+
+      <div class="comment-actions">
+        <form method="post" class="inline-form">
+          {% csrf_token %}
+
+          <input type="hidden" name="comment_id" value="{{ comment.id }}">
+
+          <!-- Лайк комментария -->
+          <button type="submit" name="like_comment" class="forum-btn like-btn">
+            ❤ {{ comment.likes.count }}
+          </button>
+
+          <!-- Удаление комментария -->
+          {% if user.is_authenticated %}
+            {% if user == comment.author or user.is_staff %}
+              <button type="submit" name="delete_comment" class="forum-btn danger-btn">
+                Удалить
+              </button>
+            {% endif %}
+          {% endif %}
+        </form>
+      </div>
+
+    </div>
+    {% empty %}
+    <p>Комментариев пока нет.</p>
+    {% endfor %}
+  </div>
+
+  <!-- ===== ФОРМА ДОБАВЛЕНИЯ КОММЕНТАРИЯ ===== -->
+  {% if user.is_authenticated %}
+  <div class="comment-form">
+    <h3>Оставить комментарий</h3>
+
+    <form method="post">
+      {% csrf_token %}
+      {{ comment_form.as_p }}
+      <button type="submit" class="forum-btn">Отправить</button>
+    </form>
+  </div>
+  {% else %}
+  <p>
+    Чтобы комментировать,
+    <a href="{% url 'login' %}">войдите</a> или
+    <a href="{% url 'register' %}">зарегистрируйтесь</a>.
+  </p>
+  {% endif %}
+
+</div>
+{% endblock %}

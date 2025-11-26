@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'core/css/forum.css' %}">
+{% endblock %}
+
+{% block title %}Категории — Talky{% endblock %}
+
+{% block content %}
+<div class="container">
+    <h2 class="forum-title">Категории</h2>
+
+    <a href="{% url 'category_create' %}" class="forum-btn">Создать категорию</a>
+
+    <div class="forum-grid" style="margin-top: 20px;">
+        {% for c in categories %}
+        <div class="forum-card">
+            {% if c.image %}
+                <img src="{{ c.image.url }}" style="width:100%; border-radius:10px;">
+            {% else %}
+                <img src="{% static 'core/img/default-category.png' %}" style="width:100%; border-radius:10px;">
+            {% endif %}
+            <h3>{{ c.title }}</h3>
+            <p>{{ c.description|truncatewords:20 }}</p>
+            <a href="{% url 'category_detail' c.slug %}" class="forum-btn">Перейти</a>
+        </div>
+        {% empty %}
+        <p>Категорий пока нет.</p>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}

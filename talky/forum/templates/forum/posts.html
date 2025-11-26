@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'core/css/forum.css' %}">
+{% endblock %}
+
+{% block title %}Посты — Talky{% endblock %}
+
+{% block content %}
+<div class="container">
+
+    <h2 class="forum-title">Все посты</h2>
+
+    <div class="forum-grid">
+        {% for p in posts %}
+        <div class="forum-card">
+            <h3>{{ p.title }}</h3>
+            <p class="post-text-short">{{ p.text|truncatewords:20 }}</p>
+            <p class="meta">
+                Автор: {{ p.author.username }} |
+                {{ p.created_at|date:"d.m.Y" }} |
+                Категория: {{ p.category.title }}
+            </p>
+            <a href="{% url 'post_detail' p.id %}" class="forum-btn">
+                Перейти в обсуждение
+            </a>
+        </div>
+        {% empty %}
+        <p>Постов пока нет.</p>
+        {% endfor %}
+    </div>
+
+</div>
+{% endblock %}

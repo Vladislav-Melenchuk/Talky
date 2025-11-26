@@ -1,0 +1,56 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'core/css/forum.css' %}">
+{% endblock %}
+
+{% block title %}{{ category.title }} — Talky{% endblock %}
+
+{% block content %}
+<div class="container">
+
+    <h2 class="forum-title">{{ category.title }}</h2>
+    <p>{{ category.description }}</p>
+
+    <div style="margin: 10px 0 20px;">
+        {% if user.is_authenticated %}
+            <a href="{% url 'post_create' category.slug %}" class="forum-btn">
+                Создать пост
+            </a>
+        {% else %}
+            <p>
+                Чтобы создавать посты, <a href="{% url 'register' %}">зарегистрируйтесь</a>.
+            </p>
+        {% endif %}
+
+        {% if user.is_staff %}
+            <form method="post" action="{% url 'category_delete' category.slug %}" class="inline-form">
+                {% csrf_token %}
+                <button type="submit" class="forum-btn danger-btn">
+                    Удалить категорию
+                </button>
+            </form>
+        {% endif %}
+    </div>
+
+    <div class="forum-grid">
+        {% for p in posts %}
+        <div class="forum-card">
+            <h3>{{ p.title }}</h3>
+            <p class="post-text-short">{{ p.text|truncatewords:20 }}</p>
+            <p class="meta">
+                Автор: {{ p.author.username }} |
+                {{ p.created_at|date:"d.m.Y" }}
+            </p>
+            <a href="{% url 'post_detail' p.id %}" class="forum-btn">
+                Перейти в обсуждение
+            </a>
+        </div>
+        {% empty %}
+        <p>Здесь пока нет постов.</p>
+        {% endfor %}
+    </div>
+
+</div>
+{% endblock %}

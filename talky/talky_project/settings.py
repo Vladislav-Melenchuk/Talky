@@ -43,7 +43,8 @@ INSTALLED_APPS = [
     'django.contrib.staticfiles',
     'core',
     'Auth',
-    'UserProfile',
+    'UserProfile.apps.UserprofileConfig',
+    'forum',
 ]
 
 MIDDLEWARE = [

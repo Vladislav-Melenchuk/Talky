@@ -57,7 +57,7 @@ html, body {
 }
 
 main {
-    min-height: calc(100vh - 180px); /* header+footer */
+    min-height: calc(100vh - 180px);
 }
 
 .user-menu {
@@ -110,6 +110,34 @@ main {
 .dropdown a:hover {
     background: #f2f2f2;
 }
+
+.login-btn {
+    padding: 8px 18px;
+    background: #8B5CF6;
+    color: white;
+    border-radius: 8px;
+    font-weight: 600;
+    transition: 0.25s ease;
+    box-shadow: 0 0 0 rgba(139, 92, 246, 0.6);
+    display: inline-block;
+}
+
+.login-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 14px rgba(139, 92, 246, 0.45);
+}
+
+/* Пульсирующая анимация */
+.login-btn {
+    animation: pulse 2.2s ease-in-out infinite;
+}
+
+@keyframes pulse {
+    0%   { box-shadow: 0 0 0px rgba(139,92,246,0.4); }
+    50%  { box-shadow: 0 0 12px rgba(139,92,246,0.8); }
+    100% { box-shadow: 0 0 0px rgba(139,92,246,0.4); }
+}
+
 
 
 @media(max-width: 768px){
