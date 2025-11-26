@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+
+{% block title %}Редактировать профиль{% endblock %}
+
+{% block content %}
+<div class="profile-container">
+
+    <h2>Редактирование профиля</h2>
+
+    <form method="post" enctype="multipart/form-data" class="form-card">
+        {% csrf_token %}
+
+        <h3>Личные данные</h3>
+        {{ user_form.as_p }}
+
+        <h3 id="avatar">Профиль</h3>
+        {{ profile_form.as_p }}
+
+        <button type="submit" class="btn primary-btn">Сохранить</button>
+    </form>
+
+</div>
+{% endblock %}

@@ -60,7 +60,58 @@ main {
     min-height: calc(100vh - 180px); /* header+footer */
 }
 
-/* Мобильная адаптивность базовая */
+.user-menu {
+    position: relative;
+    display: inline-block;
+}
+
+.user-trigger {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    cursor: pointer;
+    font-weight: 600;
+}
+
+.user-trigger .arrow {
+    width: 12px;
+    transition: 0.3s;
+}
+
+.user-menu.open .arrow {
+    transform: rotate(180deg);
+}
+
+.dropdown {
+    position: absolute;
+    right: 0;
+    top: 40px;
+    background: #fff;
+    border-radius: 10px;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+    padding: 10px 0;
+    width: 160px;
+    overflow: hidden;
+    display: none;
+}
+
+.user-menu.open .dropdown {
+    display: block;
+}
+
+.dropdown a {
+    display: block;
+    padding: 10px 16px;
+    color: #333;
+    text-decoration: none;
+    transition: 0.2s;
+}
+
+.dropdown a:hover {
+    background: #f2f2f2;
+}
+
+
 @media(max-width: 768px){
     .container { width: 95%; }
 }
