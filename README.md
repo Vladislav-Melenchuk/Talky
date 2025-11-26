@@ -24,23 +24,3 @@
 | Текст основной | `#2E2E2E` |
 | Акцент | `#8B5CF6` |
 | Акцент светлый | `#C4B5FD` |
-
-CSS-переменные:
-
-```css
-:root {
-  --color-bg: #ffffff;
-  --color-bg-secondary: #f7f7fb;
-
-  --color-text: #2e2e2e;
-  --color-text-secondary: #6b7280;
-
-  --color-accent: #8b5cf6;
-  --color-accent-light: #c4b5fd;
-
-  --color-success: #10b981;
-  --color-warning: #f59e0b;
-  --color-danger: #ef4444;
-
-  --color-border: #e5e7eb;
-}
