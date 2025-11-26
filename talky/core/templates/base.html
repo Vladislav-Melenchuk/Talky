@@ -1,41 +1,71 @@
 {% load static %}
 <!DOCTYPE html>
 <html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>{% block title %}Talky{% endblock %}</title>
 
-    <!-- Базовые стили -->
-    <link rel="stylesheet" href="{% static 'core/css/base.css' %}">
-    <link rel="stylesheet" href="{% static 'core/css/layout.css' %}">
+    <link rel="stylesheet" href="{% static 'core/css/base.css' %}" />
+    <link rel="stylesheet" href="{% static 'core/css/layout.css' %}" />
+    <link rel="stylesheet" href="{% static 'UserProfile/css/profile.css' %}">
     {% block extra_css %}{% endblock %}
-</head>
-<body>
+  </head>
+  <body>
     <header>
-        <div class="container header-container">
-            <h1 class="logo">Talky</h1>
-            <nav class="nav-center">
-                <ul>
-                    <li><a href="/">Главная</a></li>
-                    <li><a href="/chat">Чат</a></li>
-                    <li><a href="/profile">Профиль</a></li>
-                </ul>
-            </nav>
-            <div class="login-btn">
-                <a href="/auth">Войти</a>
+      <div class="container header-container">
+        <h1 class="logo">Talky</h1>
+        <nav class="nav-center">
+          <ul>
+            <li><a href="/">Главная</a></li>
+            <li><a href="/">Чат</a></li>
+            <li><a href="/">О нас</a></li>
+          </ul>
+        </nav>
+        <div class="header-right">
+          {% if user.is_authenticated %}
+          <div class="user-menu">
+            <div class="user-trigger">
+              {{ user.username }}
+              <img src="{% static 'core/img/arrow.svg' %}" />
             </div>
+
+            <div class="dropdown">
+              <a href="{% url 'profile' %}">Профиль</a>
+              <a href="{% url 'logout' %}">Выйти</a>
+            </div>
+          </div>
+          {% else %}
+          <a class="login-btn" href="{% url 'login' %}">Войти</a>
+          {% endif %}
         </div>
+      </div>
     </header>
 
-    <main>
-        {% block content %}{% endblock %}
-    </main>
+    <main>{% block content %}{% endblock %}</main>
 
     <footer>
-        <div class="container">
-            <p>&copy; 2025 Talky. Все права защищены.</p>
-        </div>
+      <div class="container">
+        <p>&copy; 2025 Talky. Все права защищены.</p>
+      </div>
     </footer>
-</body>
+    <script>
+      document.addEventListener("DOMContentLoaded", () => {
+        const menu = document.querySelector(".user-menu");
+        if (!menu) return;
+
+        const trigger = menu.querySelector(".user-trigger");
+
+        trigger.addEventListener("click", () => {
+          menu.classList.toggle("open");
+        });
+
+        document.addEventListener("click", (e) => {
+          if (!menu.contains(e.target)) {
+            menu.classList.remove("open");
+          }
+        });
+      });
+    </script>
+  </body>
 </html>
