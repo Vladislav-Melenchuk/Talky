@@ -1,0 +1,193 @@
+/* ======= БЛОК АВТОРА ======= */
+.post-author-card {
+    display: flex;
+    gap: 18px;
+    align-items: center;
+    background: #fff;
+    padding: 22px 26px;
+    border-radius: 18px;
+    box-shadow: 0 8px 22px rgba(0,0,0,0.06);
+    margin-bottom: 25px;
+}
+
+.avatar-post {
+    width: 70px;
+    height: 70px;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+.post-title {
+    font-size: 30px;
+    font-weight: 800;
+    margin: 0 0 8px;
+}
+
+.meta-small {
+    font-size: 14px;
+    color: var(--muted);
+}
+
+.category-tag {
+    background: #f2e5ff;
+    padding: 3px 10px;
+    border-radius: 8px;
+}
+
+
+/* ======= КАРТОЧКА ПОСТА ======= */
+.post-content-card {
+    background: #fff;
+    padding: 26px;
+    border-radius: 18px;
+    box-shadow: 0 8px 22px rgba(0,0,0,0.06);
+    margin-bottom: 40px;
+}
+
+.post-content {
+    font-size: 17px;
+    line-height: 1.6;
+    color: var(--text);
+    margin-bottom: 20px;
+}
+
+
+/* ======= КОММЕНТАРИИ ======= */
+.comments-title {
+    font-size: 28px;
+    font-weight: 700;
+    margin-bottom: 20px;
+}
+
+.comment-card {
+    background: #fff;
+    padding: 18px 22px;
+    border-radius: 14px;
+    box-shadow: 0 3px 12px rgba(0,0,0,0.05);
+    margin-bottom: 16px;
+}
+
+.comment-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 10px;
+}
+
+.avatar-comment {
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+.comment-author {
+    font-size: 16px;
+    font-weight: 600;
+}
+
+.comment-text {
+    margin: 0 0 12px;
+}
+
+
+/* ======= ФОРМА КОММЕНТАРИЯ ======= */
+.comment-form-card {
+    background: #fff;
+    padding: 22px;
+    border-radius: 14px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+    margin-top: 25px;
+}
+
+.comment-form-card h3 {
+    margin-bottom: 10px;
+}
+
+/* ======= Стили формы комментариев ======= */
+.comment-form-card form {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.comment-form-card form p {
+    margin: 0;
+}
+
+.comment-form-card label {
+    display: block;
+    font-size: 14px;
+    font-weight: 700;
+    margin-bottom: 6px;
+    color: var(--text);
+}
+
+.comment-form-card input[type="text"],
+.comment-form-card input[type="email"],
+.comment-form-card textarea, 
+.comment-form-card select {
+    width: 100%;
+    padding: 12px 14px;
+    border-radius: 12px;
+    border: 1px solid #e6e6e6;
+    background: #fafafa;
+    font-size: 15px;
+    color: var(--text);
+    transition: 0.18s ease;
+}
+
+.comment-form-card textarea {
+    min-height: 140px;
+    resize: vertical;
+    line-height: 1.6;
+}
+
+.comment-form-card input:focus,
+.comment-form-card textarea:focus,
+.comment-form-card select:focus {
+    background: #fff;
+    border-color: var(--accent);
+    outline: none;
+    box-shadow: 0 0 0 4px rgba(139,92,246,0.12);
+}
+
+.comment-form-card input::placeholder,
+.comment-form-card textarea::placeholder {
+    color: #9e9e9e;
+}
+
+/* helper text / errors */
+.comment-form-card .help, 
+.comment-form-card .muted { color: var(--muted); font-size: 0.92rem; }
+
+.comment-form-card .errorlist {
+    margin: 0 0 6px 0;
+    padding: 10px;
+    background: #fff3f3;
+    color: #b91c1c;
+    border: 1px solid rgba(185,28,28,0.12);
+    border-radius: 10px;
+    list-style: none;
+}
+
+/* ===== Кнопка отправки ===== */
+.comment-form-card .forum-btn {
+    align-self: flex-end;
+    padding: 10px 18px;
+    font-size: 15px;
+    border-radius: 12px;
+}
+
+.comment-form-card .forum-btn:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+    transform: none;
+}
+
+/* compact layout for small screens */
+@media (max-width: 600px) {
+    .avatar-post { width: 54px; height: 54px; }
+    .comment-form-card { padding: 18px; }
+    .comment-form-card .forum-btn { width: 100%; align-self: stretch; }
+}

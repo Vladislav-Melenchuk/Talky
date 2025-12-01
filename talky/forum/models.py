@@ -1,6 +1,7 @@
 from django.db import models
 from django.contrib.auth.models import User
 from django.utils.text import slugify
+from uuid import uuid4
 
 
 class Category(models.Model):
@@ -12,6 +13,10 @@ class Category(models.Model):
     def save(self, *args, **kwargs):
         if not self.slug:
             base = slugify(self.title)
+            # If slugify returns an empty string (e.g. title contains only non-ASCII characters),
+            # fallback to a short uuid to ensure slug is not empty.
+            if not base:
+                base = uuid4().hex[:8]
             slug = base
             counter = 1
             while Category.objects.filter(slug=slug).exists():

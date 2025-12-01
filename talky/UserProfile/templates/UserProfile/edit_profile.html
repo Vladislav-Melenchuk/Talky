@@ -11,13 +11,60 @@
         {% csrf_token %}
 
         <h3>Личные данные</h3>
-        {{ user_form.as_p }}
+        <div class="form-grid">
+            <div>
+                <p class="input-group">{{ user_form.username.label_tag }}{{ user_form.username }}</p>
+                <p class="input-group">{{ user_form.first_name.label_tag }}{{ user_form.first_name }}</p>
+            </div>
+            <div>
+                <p class="input-group">{{ user_form.last_name.label_tag }}{{ user_form.last_name }}</p>
+                <p class="input-group">{{ user_form.email.label_tag }}{{ user_form.email }}</p>
+            </div>
+        </div>
 
         <h3 id="avatar">Профиль</h3>
-        {{ profile_form.as_p }}
+        <div class="form-grid">
+            <div>
+                <label class="avatar-edit-label">Текущий аватар</label>
+                <div class="avatar-wrapper small">
+                {% if user.profile.avatar %}
+                    <div class="avatar-wrapper small">
+                        <img src="{{ user.profile.avatar.url }}" alt="Avatar" class="avatar">
+                    </div>
+                    <p class="muted">Чтобы изменить изображение, нажмите кнопку "Изменить аватар".</p>
+                {% else %}
+                    <div class="avatar avatar-placeholder">👤</div>
+                {% endif %}
+                </div>
+            </div>
+            <div>
+                {# Render form fields explicitly to avoid unwanted 'Currently:' text for file input #}
+                    <p class="input-group">{{ profile_form.birth_date.label_tag }}{{ profile_form.birth_date }}</p>
+                {# We have a dedicated avatar edit page - link to it instead of showing the file input here #}
+                <p class="input-group">
+                    <a class="btn secondary-btn" href="{% url 'edit_avatar' %}">Изменить аватар</a>
+                </p>
+            </div>
+        </div>
 
         <button type="submit" class="btn primary-btn">Сохранить</button>
     </form>
 
 </div>
 {% endblock %}
+<script>
+    document.addEventListener('DOMContentLoaded', () => {
+        const avatarInput = document.getElementById('id_avatar');
+        if (!avatarInput) return;
+
+        avatarInput.addEventListener('change', (e) => {
+            const file = e.target.files[0];
+            if (!file) return;
+            // preview the user avatar if the element exists
+            const previewImg = document.querySelector('.avatar-wrapper.small .avatar');
+            if (previewImg && previewImg.tagName === 'IMG') {
+                previewImg.src = URL.createObjectURL(file);
+            }
+        });
+    });
+</script>

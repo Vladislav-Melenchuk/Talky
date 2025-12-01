@@ -1,0 +1,88 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Изменить аватар{% endblock %}
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'UserProfile/css/change_avatar.css' %}">
+{% endblock %}
+
+{% block content %}
+<div class="profile-container">
+    <h2>Изменить аватар</h2>
+    <form method="post" enctype="multipart/form-data" class="form-card avatar-card">
+        {% csrf_token %}
+        {% if form.non_field_errors %}
+            <div class="error-list">{{ form.non_field_errors }}</div>
+        {% endif %}
+        <div class="avatar-edit-frame">
+            <div class="avatar-preview">
+                <img id="avatar-img" src="{% if user.profile.avatar %}{{ user.profile.avatar.url }}{% endif %}" alt="Avatar" class="avatar" {% if not user.profile.avatar %}style="display:none;"{% endif %}>
+                <div id="avatar-placeholder" class="avatar avatar-placeholder" {% if user.profile.avatar %}style="display:none;"{% endif %}>👤</div>
+            </div>
+                <p class="input-group file-input-row">
+                <input type="file" id="id_avatar" name="avatar" accept="image/*" class="visually-hidden">
+                <label for="id_avatar" class="choose-btn">Выбрать файл</label>
+                <span class="chosen-filename" aria-live="polite">{% if avatar_filename %}{{ avatar_filename }}{% else %}Файл не выбран{% endif %}</span>
+                {% if user.profile.avatar %}
+                <input type="checkbox" name="avatar-clear" id="id_avatar-clear"> 
+                <label for="id_avatar-clear" class="clear-btn">Удалить</label>
+                {% endif %}
+            </p>
+            {% if form.avatar.errors %}
+            <div class="input-error">{{ form.avatar.errors|striptags }}</div>
+            {% endif %}
+            <p class="muted">Размер: до 2МБ. Поддерживаемые форматы: JPG, PNG, GIF.</p>
+            <div class="avatar-actions">
+                <button class="btn primary-btn" type="submit">Обновить аватар</button>
+                <a class="btn secondary-btn" href="{% url 'profile' %}">Отмена</a>
+            </div>
+        </div>
+    </form>
+</div>
+
+    <script>
+document.addEventListener('DOMContentLoaded', () => {
+    const fileInput = document.getElementById('id_avatar');
+    if (!fileInput) return;
+    const avatarImg = document.getElementById('avatar-img');
+    const placeholder = document.getElementById('avatar-placeholder');
+    const filenameSpan = document.querySelector('.chosen-filename');
+    
+    fileInput.addEventListener('change', (e) => {
+        const file = e.target.files[0];
+        if (!file) return;
+        if (avatarImg) { avatarImg.src = URL.createObjectURL(file); avatarImg.style.display = 'block'; }
+        if (placeholder) placeholder.style.display = 'none';
+        if (filenameSpan) filenameSpan.textContent = file.name;
+        // when we choose a new file, ensure the hidden clear checkbox is unchecked
+        const clearCheckbox = document.getElementById('id_avatar-clear'); if (clearCheckbox) clearCheckbox.checked = false;
+    });
+    // When clear checkbox clicked, reset preview to placeholder
+    const clearCheckbox = document.getElementById('id_avatar-clear');
+    if (clearCheckbox) {
+        clearCheckbox.addEventListener('change', (e) => {
+            if (e.target.checked) {
+                if (fileInput) fileInput.value = ''; // remove selected file
+                if (avatarImg) { avatarImg.src = ''; avatarImg.style.display = 'none'; }
+                if (placeholder) placeholder.style.display = 'flex';
+                const filename = document.querySelector('.chosen-filename'); if (filename) filename.textContent = 'Файл не выбран';
+                // change clear button text to 'Отменить' to show it can be undone
+                const clearLabel = document.querySelector('label[for="id_avatar-clear"]'); if (clearLabel) { clearLabel.textContent = 'Отменить'; }
+            } else {
+                // when unchecking clear, restore label text
+                const clearLabel = document.querySelector('label[for="id_avatar-clear"]'); if (clearLabel) { clearLabel.textContent = 'Удалить'; }
+            }
+        });
+    }
+    // When font loads/app loads, ensure correct preview state
+    // if there's an avatar, the server rendered the correct image; otherwise show placeholder
+    if (avatarImg && avatarImg.src) {
+        // nothing to change — image visible
+    } else {
+        if (avatarImg) avatarImg.style.display = 'none';
+        if (placeholder) placeholder.style.display = 'flex';
+    }
+});
+</script>
+
+{% endblock %}

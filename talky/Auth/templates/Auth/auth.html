@@ -1,116 +1,289 @@
-{% extends 'base.html' %} {% load static %} {% block title %}Авторизация -
+{% extends 'base.html' %} {% load static %} {% block title %}Авторизация —
 Talky{% endblock %} {% block extra_css %}
 <link rel="stylesheet" href="{% static 'auth/css/auth.css' %}" />
 {% endblock %} {% block content %}
 <div class="auth-fullscreen">
-  <!-- Левая часть с текстом -->
   <div class="auth-left">
-    <h1 class="animated-text">Добро пожаловать 👋</h1>
+    <h1 class="animated-text">Добро пожаловать</h1>
     <p class="animated-text">
       Присоединяйся к Talky — общайся и делись моментами.
     </p>
   </div>
 
-  <!-- Правая часть с формой -->
   <div class="auth-right">
     <div class="auth-box">
-      <!-- Tabs -->
       <div class="tabs">
         <button class="tab active" onclick="switchTab('login')">Вход</button>
         <button class="tab" onclick="switchTab('register')">Регистрация</button>
       </div>
+      {% if errors %}
+      <div class="form-error-banner">Исправьте ошибки в форме.</div>
+      {% endif %} {% if messages %}
+      <div class="messages">
+        {% for message in messages %}
+        <div class="alert {{ message.tags }}">{{ message }}</div>
+        {% endfor %}
+      </div>
+      {% endif %}
 
-      <!-- Login -->
       <div id="login" class="tab-content active">
         <div class="form-inner">
+          <span class="form-title">Вход в аккаунт</span>
           <form method="POST" action="{% url 'login' %}">
             {% csrf_token %}
+
             <div class="input-group">
               <label>Никнейм</label>
-              <input name="username" type="text" placeholder="Ваш ник" />
+              <input
+                type="text"
+                name="username"
+                placeholder="Ваш ник"
+                value="{{ form_data.username|default:'' }}"
+                {%
+                if
+                errors.username
+                %}class="error"
+                {%
+                endif
+                %}
+              />
+              {% if errors.username %}
+              <span class="error-msg">{{ errors.username }}</span>
+              {% endif %}
             </div>
+
             <div class="input-group">
               <label>Пароль</label>
-              <input name="password" type="password" placeholder="••••••••" />
+              <input
+                type="password"
+                name="password"
+                placeholder="••••••••"
+                {%
+                if
+                errors.password
+                %}class="error"
+                {%
+                endif
+                %}
+              />
+              {% if errors.password %}
+              <span class="error-msg">{{ errors.password }}</span>
+              {% endif %}
             </div>
-            <button class="submit-btn">Войти</button>
+
+            <button class="submit-btn" type="submit">Войти</button>
           </form>
         </div>
       </div>
 
-      <!-- Register -->
       <div id="register" class="tab-content">
         <div class="form-inner">
-          <div class="input-group">
-            <form method="POST" action="{% url 'register' %}">
-              {% csrf_token %}
+          <span class="form-title">Создание аккаунта</span>
+          <form
+            method="POST"
+            action="{% url 'register' %}"
+            class="register-form"
+          >
+            {% csrf_token %}
 
+            <div class="input-grid">
               <div class="input-group">
                 <label>Имя</label>
-                <input name="first_name" type="text" required />
+                <input
+                  type="text"
+                  name="first_name"
+                  required
+                  value="{{ form_data.first_name|default:'' }}"
+                  {%
+                  if
+                  errors.first_name
+                  %}class="error"
+                  {%
+                  endif
+                  %}
+                />
+                {% if errors.first_name %}
+                <span class="error-msg">{{ errors.first_name }}</span>
+                {% endif %}
               </div>
 
               <div class="input-group">
                 <label>Фамилия</label>
-                <input name="last_name" type="text" required />
+                <input
+                  type="text"
+                  name="last_name"
+                  required
+                  value="{{ form_data.last_name|default:'' }}"
+                  {%
+                  if
+                  errors.last_name
+                  %}class="error"
+                  {%
+                  endif
+                  %}
+                />
+                {% if errors.last_name %}
+                <span class="error-msg">{{ errors.last_name }}</span>
+                {% endif %}
               </div>
+            </div>
 
+            <div class="input-grid">
               <div class="input-group">
                 <label>Никнейм</label>
-                <input name="username" type="text" required />
+                <input
+                  type="text"
+                  name="username"
+                  required
+                  value="{{ form_data.username|default:'' }}"
+                  {%
+                  if
+                  errors.username
+                  %}class="error"
+                  {%
+                  endif
+                  %}
+                />
+                {% if errors.username %}
+                <span class="error-msg">{{ errors.username }}</span>
+                {% endif %}
               </div>
 
               <div class="input-group">
                 <label>Email</label>
-                <input name="email" type="email" required />
+                <input
+                  type="email"
+                  name="email"
+                  required
+                  value="{{ form_data.email|default:'' }}"
+                  {%
+                  if
+                  errors.email
+                  %}class="error"
+                  {%
+                  endif
+                  %}
+                />
+                {% if errors.email %}
+                <span class="error-msg">{{ errors.email }}</span>
+                {% endif %}
               </div>
+            </div>
 
+            <div class="input-grid">
               <div class="input-group">
                 <label>Дата рождения</label>
-                <input name="birth_date" type="date" />
+                <input
+                  type="date"
+                  name="birth_date"
+                  value="{{ form_data.birth_date|default:'' }}"
+                />
               </div>
+            </div>
 
+            <div class="input-grid">
               <div class="input-group">
                 <label>Пароль</label>
-                <input name="password1" type="password" required />
+                <input
+                  id="password1"
+                  type="password"
+                  name="password1"
+                  required
+                  {%
+                  if
+                  errors.password1
+                  %}class="error"
+                  {%
+                  endif
+                  %}
+                />
+                {% if errors.password1 %}
+                <span class="error-msg">{{ errors.password1 }}</span>
+                {% endif %}
               </div>
 
               <div class="input-group">
                 <label>Повторите пароль</label>
-                <input name="password2" type="password" required />
+                <input
+                  id="password2"
+                  type="password"
+                  name="password2"
+                  required
+                  {%
+                  if
+                  errors.password2
+                  %}class="error"
+                  {%
+                  endif
+                  %}
+                />
+                <span
+                  id="password-match-msg"
+                  class="error-msg"
+                  style="display: none"
+                ></span>
+                {% if errors.password2 %}
+                <span class="error-msg">{{ errors.password2 }}</span>
+                {% endif %}
               </div>
+            </div>
 
-              <button class="submit-btn">Создать аккаунт</button>
-            </form>
-          </div>
+            <button class="submit-btn" type="submit">Создать аккаунт</button>
+          </form>
         </div>
       </div>
     </div>
   </div>
-
-  <script>
-    function switchTab(tab) {
-      const buttons = document.querySelectorAll(".tab");
-      const contents = document.querySelectorAll(".tab-content");
-
-      buttons.forEach((btn) => btn.classList.remove("active"));
-
-      const current = document.querySelector(".tab-content.active");
-      if (current) {
-        current.classList.add("fadeOut");
-        current.classList.remove("fadeIn");
-        setTimeout(() => {
-          current.classList.remove("active", "fadeOut");
-
-          const next = document.getElementById(tab);
-          next.classList.add("active", "fadeIn");
-        }, 300);
-      }
-
-      document
-        .querySelector(`[onclick="switchTab('${tab}')"]`)
-        .classList.add("active");
-    }
-  </script>
-  {% endblock %}
 </div>
+
+<script>
+  function switchTab(tab) {
+    document
+      .querySelectorAll(".tab")
+      .forEach((b) => b.classList.remove("active"));
+    document
+      .querySelector(`[onclick="switchTab('${tab}')"]`)
+      .classList.add("active");
+
+    document
+      .querySelectorAll(".tab-content")
+      .forEach((c) => c.classList.remove("active"));
+    document.getElementById(tab).classList.add("active");
+  }
+
+  document.addEventListener("DOMContentLoaded", () => {
+    const p1 = document.getElementById("password1");
+    const p2 = document.getElementById("password2");
+    const msg = document.getElementById("password-match-msg");
+
+    function validate() {
+      if (!p1.value || !p2.value) return;
+
+      if (p1.value !== p2.value) {
+        p1.classList.add("error");
+        p2.classList.add("error");
+        msg.style.display = "block";
+        msg.textContent = "Пароли не совпадают.";
+      } else {
+        p1.classList.remove("error");
+        p2.classList.remove("error");
+        msg.style.display = "none";
+      }
+    }
+
+    p1?.addEventListener("input", validate);
+    p2?.addEventListener("input", validate);
+  });
+
+  document.addEventListener("DOMContentLoaded", () => {
+    const activeTab = "{{ active_tab }}";
+
+    if (activeTab === "register") {
+      switchTab("register");
+    } else {
+      switchTab("login");
+    }
+  });
+</script>
+
+{% endblock %}

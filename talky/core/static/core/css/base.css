@@ -5,18 +5,30 @@
     box-sizing: border-box;
 }
 
-/* Body и шрифты */
+/* CSS variables and body */
+:root {
+    --bg: #FDF8F2;
+    --text: #222222;
+    --muted: #666666;
+    --accent: #8B5CF6;
+    --accent-2: #C4B5FD;
+    --card: #FFFFFF;
+    --shadow: rgba(0,0,0,0.08);
+    --radius: 12px;
+}
+
+/* Body and fonts */
 body {
-    font-family: 'Arial', sans-serif;
-    background-color: #FDF8F2; /* кремовый фон */
-    color: #2E2E2E;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, 'Noto Sans', 'Liberation Sans', sans-serif;
+    background-color: var(--bg);
+    color: var(--text);
     line-height: 1.6;
     min-height: 100vh;
 }
 
 /* Контейнер */
 .container {
-    width: 90%;
+    width: 92%;
     max-width: 1200px;
     margin: 0 auto;
 }
@@ -30,11 +42,17 @@ a {
 /* Кнопки */
 .btn, .submit-btn {
     cursor: pointer;
-    transition: all 0.3s ease;
+    transition: all 0.22s cubic-bezier(.22,.9,.19,1);
     border: none;
     font-weight: 600;
-    border-radius: 8px;
+    border-radius: 10px;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
 }
+
+.btn--primary { background: var(--accent); color: #fff; }
+.btn--secondary { background: var(--accent-2); color: var(--text); }
 
 /* Hover эффект */
 .btn:hover, .submit-btn:hover {
@@ -58,6 +76,8 @@ html, body {
 
 main {
     min-height: calc(100vh - 180px);
+    padding-top: 0; /* hero already has top padding to clear sticky header */
+    padding-bottom: 28px;
 }
 
 .user-menu {
@@ -68,15 +88,18 @@ main {
 .user-trigger {
     display: flex;
     align-items: center;
-    gap: 6px;
+    gap: 8px;
     cursor: pointer;
     font-weight: 600;
+    color: var(--text);
 }
 
 .user-trigger .arrow {
     width: 12px;
     transition: 0.3s;
 }
+
+.user-trigger img { width: 20px; height: 20px; object-fit: cover; border-radius: 50%; }
 
 .user-menu.open .arrow {
     transform: rotate(180deg);
@@ -85,12 +108,12 @@ main {
 .dropdown {
     position: absolute;
     right: 0;
-    top: 40px;
-    background: #fff;
-    border-radius: 10px;
-    box-shadow: 0 8px 20px rgba(0,0,0,0.15);
-    padding: 10px 0;
-    width: 160px;
+    top: 44px;
+    background: var(--card);
+    border-radius: 12px;
+    box-shadow: 0 8px 30px var(--shadow);
+    padding: 8px 0;
+    width: 190px;
     overflow: hidden;
     display: none;
 }
@@ -113,24 +136,21 @@ main {
 
 .login-btn {
     padding: 8px 18px;
-    background: #8B5CF6;
-    color: white;
+    background: var(--accent);
+    color: #fff;
     border-radius: 8px;
     font-weight: 600;
     transition: 0.25s ease;
     box-shadow: 0 0 0 rgba(139, 92, 246, 0.6);
-    display: inline-block;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
 }
 
-.login-btn:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 6px 14px rgba(139, 92, 246, 0.45);
-}
+.login-btn:hover { transform: translateY(-2px); box-shadow: 0 10px 30px rgba(139,92,246,0.2); }
 
 /* Пульсирующая анимация */
-.login-btn {
-    animation: pulse 2.2s ease-in-out infinite;
-}
+.login-btn { animation: pulse 2.6s ease-in-out infinite; }
 
 @keyframes pulse {
     0%   { box-shadow: 0 0 0px rgba(139,92,246,0.4); }

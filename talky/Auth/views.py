@@ -1,87 +1,122 @@
 from datetime import datetime
-
 from django.contrib import messages
 from django.contrib.auth import authenticate, login, logout
 from django.contrib.auth.models import User
 from django.shortcuts import redirect, render
+import re
 
 
+# ===========================
+#     LOGIN
+# ===========================
 def login_view(request):
-    """
-    Авторизация пользователя.
-    Использует шаблон Auth/auth.html и вкладку 'login'.
-    """
+    errors = {}
+    form_data = {"username": ""}
+
     if request.method == "POST":
         username = request.POST.get("username", "").strip()
         password = request.POST.get("password", "")
 
-        user = authenticate(request, username=username, password=password)
+        form_data["username"] = username
 
-        if user is not None:
-            login(request, user)
-            return redirect("profile")
-        else:
-            messages.error(request, "Неверный логин или пароль.")
+        if not username:
+            errors["username"] = "Введите никнейм."
 
-    # При GET или ошибке просто показываем форму логина
-    return render(request, "Auth/auth.html", {"active_tab": "login"})
+        if not password:
+            errors["password"] = "Введите пароль."
 
+        if not errors:
+            user = authenticate(request, username=username, password=password)
 
+            if user:
+                login(request, user)
+                return redirect("profile")
+
+            errors["username"] = "Неверный никнейм или пароль."
+            errors["password"] = "Неверный никнейм или пароль."
+
+    return render(request, "Auth/auth.html", {
+        "active_tab": "login",
+        "errors": errors,
+        "form_data": form_data,
+    })
+
+# ===========================
+#     REGISTER
+# ===========================
 def register_view(request):
-    """
-    Регистрация нового пользователя.
-    Использует шаблон Auth/auth.html и вкладку 'register'.
-    """
+    errors = {}
+    form_data = {"first_name": "", "last_name": "", "username": "", "email": "", "birth_date": ""}
+
     if request.method == "POST":
-        first_name = request.POST.get("first_name", "").strip()
-        last_name = request.POST.get("last_name", "").strip()
+        first = request.POST.get("first_name", "").strip()
+        last = request.POST.get("last_name", "").strip()
         username = request.POST.get("username", "").strip()
         email = request.POST.get("email", "").strip()
-        birth_date_raw = request.POST.get("birth_date") or None
-        password1 = request.POST.get("password1")
-        password2 = request.POST.get("password2")
+        birth_raw = request.POST.get("birth_date")
+        pwd1 = request.POST.get("password1")
+        pwd2 = request.POST.get("password2")
 
-        # Простые проверки
-        if password1 != password2:
-            messages.error(request, "Пароли не совпадают.")
-            return render(request, "Auth/auth.html", {"active_tab": "register"})
+        form_data = {
+            "first_name": first,
+            "last_name": last,
+            "username": username,
+            "email": email,
+            "birth_date": birth_raw,
+        }
 
-        if User.objects.filter(username=username).exists():
-            messages.error(request, "Пользователь с таким никнеймом уже существует.")
-            return render(request, "Auth/auth.html", {"active_tab": "register"})
+      
+        if not first:
+            errors["first_name"] = "Введите имя."
+        if not last:
+            errors["last_name"] = "Введите фамилию."
 
-        if User.objects.filter(email=email).exists():
-            messages.error(request, "Пользователь с таким e-mail уже существует.")
-            return render(request, "Auth/auth.html", {"active_tab": "register"})
+        if not username:
+            errors["username"] = "Введите никнейм."
+        elif User.objects.filter(username=username).exists():
+            errors["username"] = "Никнейм уже занят."
 
-        # Создаём пользователя
-        user = User.objects.create_user(
-            username=username,
-            email=email,
-            password=password1,
-            first_name=first_name,
-            last_name=last_name,
-        )
+        if not email:
+            errors["email"] = "Введите email."
+        elif not re.match(r"[^@]+@[^@]+\.[^@]+", email):
+            errors["email"] = "Некорректный email."
+        elif User.objects.filter(email=email).exists():
+            errors["email"] = "Email уже используется."
 
-        # Профиль создаётся сигналом, но дату рождения можем записать здесь
-        if birth_date_raw:
-            try:
-                birth_date = datetime.strptime(birth_date_raw, "%Y-%m-%d").date()
-                # Профиль должен быть создан сигналом сразу после User.save()
-                if hasattr(user, "profile"):
-                    user.profile.birth_date = birth_date
+        if len(pwd1) < 6:
+            errors["password1"] = "Минимум 6 символов."
+        if pwd1 != pwd2:
+            errors["password2"] = "Пароли не совпадают."
+
+
+        if not errors:
+            user = User.objects.create_user(
+                username=username,
+                email=email,
+                password=pwd1,
+                first_name=first,
+                last_name=last,
+            )
+
+            if birth_raw:
+                try:
+                    user.profile.birth_date = datetime.strptime(birth_raw, "%Y-%m-%d")
                     user.profile.save()
-            except ValueError:
-                # Если дата в кривом формате — просто игнорируем
-                pass
+                except:
+                    pass
 
-        login(request, user)
-        return redirect("profile")
+            login(request, user)
+            return redirect("profile")
 
-    # При GET — просто показываем форму регистрации
-    return render(request, "Auth/auth.html", {"active_tab": "register"})
+    return render(request, "Auth/auth.html", {
+        "active_tab": "register",
+        "errors": errors,
+        "form_data": form_data
+    })
 
-
+# ===========================
+#     LOGOUT
+# ===========================
 def logout_view(request):
     logout(request)
     return redirect("login")
