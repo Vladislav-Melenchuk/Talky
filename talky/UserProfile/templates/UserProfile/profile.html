@@ -8,11 +8,13 @@
 
     <div class="profile-header">
         <div class="avatar-wrapper">
+            <a href="{% url 'edit_avatar' %}" class="avatar-link" title="Изменить аватар">
             {% if user.profile.avatar %}
                 <img src="{{ user.profile.avatar.url }}" alt="Avatar" class="avatar">
             {% else %}
                 <div class="avatar avatar-placeholder">👤</div>
             {% endif %}
+            </a>
         </div>
 
         <div class="profile-info">
@@ -31,10 +33,9 @@
         </div>
     </div>
 
-    <div class="profile-actions">
+        <div class="profile-actions">
         <a href="{% url 'edit_profile' %}" class="btn primary-btn">Изменить профиль</a>
         <a href="{% url 'change_password' %}" class="btn secondary-btn">Сменить пароль</a>
-        <a href="{% url 'edit_profile' %}#avatar" class="btn secondary-btn">Обновить аватар</a>
     </div>
 
 </div>

@@ -1,11 +1,15 @@
-/* Fullscreen layout */
+/* GLOBAL */
+
 .auth-fullscreen {
     display: flex;
-    height: 100vh;
-    overflow: hidden;
+    /* Fit between header and footer (approx). Prevents large whitespace while still keeping vertical centering. */
+    min-height: calc(100vh - 140px);
+    height: auto;
+    overflow: visible;
 }
 
-/* Левая часть */
+/* LEFT BLOCK */
+
 .auth-left {
     flex: 1;
     padding: 4rem;
@@ -17,122 +21,237 @@
     animation: fadeInLeft 1s ease;
 }
 
-/* Анимация текста */
 .animated-text {
     opacity: 0;
     animation: fadeUp 1s forwards;
 }
+
 .animated-text:nth-child(1) { animation-delay: 0.2s; }
 .animated-text:nth-child(2) { animation-delay: 0.5s; }
 
-/* Правая часть - форма */
+.auth-left h1 {
+    font-size: 7rem;
+    font-weight: 900;
+    line-height: 1.05;
+}
+
+.auth-left p {
+    font-size: 1.8rem;
+    opacity: 0.95;
+}
+
+/* RIGHT BLOCK */
+
 .auth-right {
     flex: 1;
     display: flex;
     justify-content: center;
-    align-items: center;
+    align-items: center; /* vertically center auth box */
     padding: 2rem;
-    background: #FFFFFF;
+    background: #fff;
 }
 
-/* Большая форма */
 .auth-box {
-    width: 90%;
-    max-width: 600px;
-    padding: 3.5rem;
-    border-radius: 25px;
-    box-shadow: 0 15px 40px rgba(0,0,0,0.15);
-    background: #FFFFFF;
+    width: 100%;
+    max-width: 320px;
+    padding: 1.2rem 1.4rem;
+    border-radius: 18px;
+    background: #fff;
+    box-shadow: 0 25px 60px rgba(23, 10, 62, 0.08);
+    max-height: calc(100vh - 120px);
+    overflow-y: auto;
+    border-left: 1px solid rgba(0,0,0,0.03);
+    position: relative;
 }
 
-/* Tabs */
+/* Decorative top accent for the form card */
+.auth-box::before {
+    content: '';
+    position: absolute;
+    left: 0; right: 0; top: 0;
+    height: 6px;
+    border-top-left-radius: 18px; border-top-right-radius: 18px;
+    background: linear-gradient(90deg, #8B5CF6, #C695FF 60%);
+}
+
+/* TABS */
+
 .tabs {
     display: flex;
-    justify-content: space-between;
+    gap: 10px;
     margin-bottom: 2rem;
 }
+/* subtle tab divider */
+.auth-box .tabs { border-bottom: 1px solid rgba(0,0,0,0.04); padding-bottom: 10px; margin-bottom: 18px; }
+
 .tab {
     flex: 1;
-    margin: 0 0.5rem;
-    padding: 0.9rem;
+    padding: 0.8rem;
     border: none;
     border-radius: 12px;
     background: #F3F0FF;
-    color: #6D6D6D;
     font-weight: 600;
     cursor: pointer;
-    transition: all 0.3s ease;
+    transition: 0.3s;
+    color: #6D6D6D;
 }
+
 .tab.active {
     background: #8B5CF6;
-    color: white;
+    color: #fff;
     box-shadow: 0 6px 20px rgba(139,92,246,0.3);
 }
+.tab.active { transform: translateY(-3px); }
 
-/* Tab content - анимация */
+/* TAB CONTENT */
+
 .tab-content {
-    opacity: 0;
-    transform: translateX(50px);
-    transition: opacity 0.3s ease, transform 0.3s ease;
-    height: 0;
-    overflow: hidden;
+    display: none;
 }
+
 .tab-content.active {
-    opacity: 1;
-    transform: translateX(0);
-    height: auto;
-}
-.tab-content.fadeIn {
+    display: block;
     animation: fadeInForm 0.3s forwards;
 }
-.tab-content.fadeOut {
-    animation: fadeOutForm 0.3s forwards;
+
+/* FORMS */
+
+.input-group {
+    margin-bottom: 1rem;
 }
 
-/* Input */
-.input-group { margin-bottom: 1.5rem; }
-.input-group label { display: block; font-weight: 500; margin-bottom: 0.5rem; }
+.input-group label {
+    font-weight: 500;
+    margin-bottom: 0.4rem;
+    display: block;
+}
+.input-group label { color: #333; font-size: 0.95rem; display:block; }
+
 .input-group input {
     width: 100%;
-    padding: 1rem;
-    border-radius: 12px;
-    border: 1px solid #DDD;
-    font-size: 1rem;
-    transition: all 0.3s ease;
+    padding: 0.55rem 0.65rem;
+    border-radius: 8px;
+    border: 1px solid rgba(0,0,0,0.08);
+    background: #fff;
+    color: #222;
+    transition: 0.18s ease;
 }
+.input-group input:hover { box-shadow: 0 4px 18px rgba(139,92,246,0.03); }
+
 .input-group input:focus {
     border-color: #8B5CF6;
     box-shadow: 0 0 10px rgba(139,92,246,0.25);
 }
 
-/* Submit button */
+.error-msg {
+    font-size: 0.8rem;
+    color: #ff4d4d;
+    margin-top: 4px;
+    display: block;
+}
+
+input.error {
+    border-color: #ff4d4d !important;
+    box-shadow: 0 0 5px rgba(255,77,77,0.3);
+}
+
+/* GRID */
+
+.input-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+
+/* Make registration be single column and compact for better design */
+.register-form .input-grid { grid-template-columns: 1fr; gap: 12px; }
+
+/* BUTTON */
+
 .submit-btn {
     width: 100%;
-    padding: 1.2rem;
+    padding: 0.75rem 0.85rem;
     border-radius: 12px;
     border: none;
-    background: #8B5CF6;
+    background: linear-gradient(90deg, #8B5CF6, #A77CF6);
     color: white;
-    font-size: 1.1rem;
     font-weight: 600;
+    font-size: 1rem;
     cursor: pointer;
-    transition: all 0.3s ease;
-}
-.submit-btn:hover {
-    background: #A78BFA;
-    transform: translateY(-3px);
+    transition: 0.3s;
 }
 
-/* Анимации */
-@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+.submit-btn:hover { transform: translateY(-3px); box-shadow: 0 10px 30px rgba(138,76,250,0.12); }
+.submit-btn { border-radius: 12px; }
+
+/* Make form controls visually more spacious */
+.input-group { padding: 3px 0; }
+.input-group label { margin-bottom: 0.35rem; }
+
+/* Make tabs visually compact */
+.auth-box .tab { border-radius: 10px; }
+
+/* ALERTS */
+
+.messages {
+    margin-bottom: 1rem;
+}
+
+.alert {
+    padding: 0.7rem;
+    border-radius: 10px;
+    margin-bottom: 0.6rem;
+    font-weight: 600;
+}
+
+.alert.error { background: #FFEFEF; color: #a40000; }
+.alert.success { background: #E9FFF1; color: #007a3d; }
+.alert.info { background: #F3F6FF; color: #3a4b80; }
+.alert.warning { background: #FFF8E1; color: #8a5a00; }
+
+/* ANIMATIONS */
+
+@keyframes fadeInForm { from { opacity: 0; transform: translateX(20px);} to { opacity: 1; transform: translateX(0);} }
 @keyframes fadeUp { from { opacity: 0; transform: translateY(20px);} to { opacity: 1; transform: translateY(0);} }
-@keyframes fadeInLeft { from { opacity: 0; transform: translateX(-50px);} to { opacity: 1; transform: translateX(0);} }
-@keyframes fadeInForm { from { opacity: 0; transform: translateX(50px);} to { opacity: 1; transform: translateX(0);} }
-@keyframes fadeOutForm { from { opacity: 1; transform: translateX(0);} to { opacity: 0; transform: translateX(-50px);} }
+@keyframes fadeInLeft { from { opacity: 0; transform: translateX(-20px);} to { opacity: 1; transform: translateX(0);} }
 
-/* Responsive */
-@media(max-width: 900px){
-    .auth-fullscreen { flex-direction: column; }
-    .auth-left { height: 30vh; text-align: center; padding: 2rem; }
-    .auth-box { max-width: 90%; padding: 2rem; }
+/* RESPONSIVE */
+
+@media(max-width: 900px) {
+    .auth-fullscreen { flex-direction: column; height: auto; }
+
+    .auth-left h1 { font-size: 4rem; }
+    .auth-left p { font-size: 1.3rem; }
+
+    .auth-right { padding: 2rem; }
+
+    .auth-box {
+        max-width: 360px;
+        width: 100%;
+        max-height: none;
+    }
+}
+
+/* Avoid big empty footer gap (override general layout min-height on auth pages) */
+/* Ensure main background is white on auth pages so the site background doesn't show through */
+main { min-height: auto !important; background: #fff !important; }
+footer { box-shadow: none; }
+
+/* Small UI details for form */
+.auth-box .form-title { display:block; font-size: 1.05rem; font-weight:700; margin-bottom: 0.8rem; color: #222; }
+.input-group input::placeholder { color: #bdbdbd; }
+.input-group input { box-shadow: inset 0 1px 0 rgba(255,255,255,0.6); }
+.auth-box .tab { padding: 0.6rem 0.9rem; }
+.auth-box .tabs { padding-top: 0.8rem; }
+
+
+.messages {
+    display: none;
+}
+
+.form-error-banner {
+    background: #ffe8e8;
+    border: 1px solid #ffb3b3;
+    color: #d10000;
+    padding: 10px 14px;
+    border-radius: 8px;
+    margin-bottom: 15px;
+    font-size: 14px;
+    font-weight: 500;
 }

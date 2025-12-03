@@ -1,0 +1,119 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}О нас — Talky{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'core/css/about.css' %}">
+{% endblock %}
+
+{% block content %}
+
+<div class="about-wrapper">
+
+    <!-- ===== HERO WITH MULTILAYER PARALLAX ===== -->
+    <section class="hero">
+
+        <!-- 3-LAYER PARALLAX SYSTEM -->
+        <div class="layer layer-back"></div>
+        <div class="layer layer-particles"></div>
+        <div class="layer layer-front"></div>
+
+        <!-- CONTENT -->
+        <div class="hero-content">
+            <h1>О нас</h1>
+            <p>Talky — это место, где каждый может выражать себя, делиться мыслями и находить друзей.</p>
+        </div>
+
+    </section>
+
+    <!-- ===== МИССИЯ ===== -->
+    <section class="mission-section fade-up">
+        <h2>Наша миссия</h2>
+        <p>
+            Мы создаем пространство, где каждый может быть услышанным. Talky — это уютная онлайн-комьюнити
+            для общения, творчества и взаимной поддержки.
+        </p>
+    </section>
+
+    <!-- ===== ФИЧИ ===== -->
+    <section class="features-section fade-up">
+
+        <h2>Что мы предлагаем</h2>
+
+        <div class="features-grid">
+
+            <div class="feature-card">
+                <div class="icon">💬</div>
+                <h3>Удобное общение</h3>
+                <p>Создавайте посты, обсуждайте темы и делитесь эмоциями.</p>
+            </div>
+
+            <div class="feature-card">
+                <div class="icon">🎨</div>
+                <h3>Современный дизайн</h3>
+                <p>Красивый интерфейс, приятная анимация и плавные переходы.</p>
+            </div>
+
+            <div class="feature-card">
+                <div class="icon">🤝</div>
+                <h3>Сообщество</h3>
+                <p>Ищите друзей, единомышленников и интересных людей.</p>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- ===== КОМАНДА ===== -->
+    <section class="team-section fade-up">
+        <h2>Наша команда</h2>
+        <p class="team-text">Проект создаётся с любовью к дизайну, людям и технологиям.</p>
+
+        <div class="team-grid">
+            <div class="team-card tilt">
+                <div class="photo" style="background-image: url({% static 'core/img/team/vlad.png' %});"></div>
+                <h3>Владислав</h3>
+                <p>Основатель Talky, разработчик и дизайнер.</p>
+            </div>
+        </div>
+    </section>
+
+</div>
+
+<script>
+
+document.addEventListener("mousemove", (e) => {
+    const x = (e.clientX - window.innerWidth / 2) / 40;
+    const y = (e.clientY - window.innerHeight / 2) / 40;
+
+    document.querySelector(".layer-back").style.transform = `translate(${x / 3}px, ${y / 3}px)`;
+    document.querySelector(".layer-particles").style.transform = `translate(${x / 2}px, ${y / 2}px)`;
+    document.querySelector(".layer-front").style.transform = `translate(${x}px, ${y}px)`;
+});
+
+// SCROLL PARALLAX
+document.addEventListener("scroll", () => {
+    const offset = window.scrollY / 20;
+
+    document.querySelector(".layer-back").style.transform = `translateY(${offset}px)`;
+    document.querySelector(".layer-particles").style.transform = `translateY(${offset * 1.5}px)`;
+    document.querySelector(".layer-front").style.transform = `translateY(${offset * 2}px)`;
+});
+
+// 3D TILT CARDS
+document.querySelectorAll(".tilt").forEach(card => {
+    card.addEventListener("mousemove", (e) => {
+        const rect = card.getBoundingClientRect();
+        const x = e.clientX - rect.left - rect.width / 2;
+        const y = e.clientY - rect.top - rect.height / 2;
+
+        card.style.transform = `rotateX(${ -y / 20 }deg) rotateY(${ x / 20 }deg)`;
+    });
+
+    card.addEventListener("mouseleave", () => {
+        card.style.transform = "rotateX(0deg) rotateY(0deg)";
+    });
+});
+</script>
+
+{% endblock %}

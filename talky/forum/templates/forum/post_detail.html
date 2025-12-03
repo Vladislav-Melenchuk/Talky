@@ -1,0 +1,114 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'core/css/forum.css' %}">
+<link rel="stylesheet" href="{% static 'forum/css/post_detail.css' %}">
+{% endblock %}
+
+{% block title %}{{ post.title }} — Talky{% endblock %}
+
+{% block content %}
+<div class="forum-container">
+
+    <div class="post-author-card">
+        {% if post.author.profile.avatar %}
+            <img class="avatar-post" src="{{ post.author.profile.avatar.url }}" alt="avatar">
+        {% else %}
+            <img class="avatar-post" src="{% static 'core/img/default-avatar.png' %}" alt="avatar">
+        {% endif %}
+        
+        <div>
+            <h1 class="post-title">{{ post.title }}</h1>
+
+            <p class="meta-small">
+                {{ post.author.username }} • {{ post.created_at|date:"d.m.Y H:i" }} • 
+                <span class="category-tag">{{ post.category.title }}</span>
+            </p>
+        </div>
+    </div>
+
+
+    <div class="post-content-card">
+        <div class="post-content">
+            {{ post.text|linebreaks }}
+        </div>
+
+        <div class="post-actions">
+            <form method="post" class="inline-form">
+                {% csrf_token %}
+
+                <button type="submit" name="like_post" class="forum-btn like-btn">
+                    ❤ Лайков: {{ post.likes.count }}
+                </button>
+
+                {% if user.is_authenticated and user == post.author or user.is_staff %}
+                <button type="submit" name="delete_post" class="forum-btn danger-btn">
+                    Удалить пост
+                </button>
+                {% endif %}
+            </form>
+        </div>
+    </div>
+
+
+    <h2 class="comments-title">Комментарии ({{ comments|length }})</h2>
+
+    <div class="comments-list">
+        {% for comment in comments %}
+        <div class="comment-card">
+
+            <div class="comment-header">
+                {% if comment.author.profile.avatar %}
+                    <img class="avatar-comment" src="{{ comment.author.profile.avatar.url }}">
+                {% else %}
+                    <img class="avatar-comment" src="{% static 'core/img/default-avatar.png' %}">
+                {% endif %}
+
+                <div>
+                    <p class="comment-author">{{ comment.author.username }}</p>
+                    <p class="meta-small">{{ comment.created_at|date:"d.m.Y H:i" }}</p>
+                </div>
+            </div>
+
+            <p class="comment-text">{{ comment.text|linebreaks }}</p>
+
+            <form method="post" class="inline-form">
+                {% csrf_token %}
+                <input type="hidden" name="comment_id" value="{{ comment.id }}">
+
+                <button type="submit" name="like_comment" class="forum-btn like-btn">
+                    ❤ {{ comment.likes.count }}
+                </button>
+
+                {% if user.is_authenticated and user == comment.author or user.is_staff %}
+                <button type="submit" name="delete_comment" class="forum-btn danger-btn">
+                    Удалить
+                </button>
+                {% endif %}
+            </form>
+        </div>
+        {% empty %}
+        <p class="no-comments">Комментариев пока нет.</p>
+        {% endfor %}
+    </div>
+
+
+    {% if user.is_authenticated %}
+    <div class="comment-form-card">
+        <h3>Оставить комментарий</h3>
+
+        <form method="post">
+            {% csrf_token %}
+            {{ comment_form.as_p }}
+            <button type="submit" class="forum-btn">Отправить</button>
+        </form>
+    </div>
+    {% else %}
+    <p class="no-comments">
+        Чтобы комментировать, <a href="{% url 'login' %}">войдите</a> или <a href="{% url 'register' %}">зарегистрируйтесь</a>.
+    </p>
+    {% endif %}
+
+</div>
+{% endblock %}

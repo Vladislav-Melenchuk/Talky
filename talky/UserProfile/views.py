@@ -2,9 +2,10 @@ from django.shortcuts import render
 from django.contrib.auth.decorators import login_required
 from django.shortcuts import render, redirect
 from django.contrib.auth.decorators import login_required
-from .forms import UserEditForm, ProfileEditForm
+from .forms import UserEditForm, ProfileEditForm, ProfileAvatarForm
 from django.contrib.auth.views import PasswordChangeView
 from django.urls import reverse_lazy
+from .forms import CustomPasswordChangeForm
 
 @login_required
 def profile_view(request):
@@ -36,7 +37,26 @@ def edit_profile(request):
     })
 
 
+@login_required
+def edit_avatar(request):
+    user = request.user
+    profile = user.profile
+    if request.method == 'POST':
+        form = ProfileAvatarForm(request.POST, request.FILES, instance=profile)
+        if form.is_valid():
+            form.save()
+            return redirect('profile')
+    else:
+        form = ProfileAvatarForm(instance=profile)
+
+    return render(request, 'UserProfile/edit_avatar.html', { 'form': form })
+
+
 class CustomPasswordChangeView(PasswordChangeView):
     template_name = "UserProfile/change_password.html"
     success_url = reverse_lazy("profile")
 
+class CustomPasswordChangeView(PasswordChangeView):
+    template_name = "UserProfile/change_password.html"
+    form_class = CustomPasswordChangeForm
+    success_url = reverse_lazy("profile")
