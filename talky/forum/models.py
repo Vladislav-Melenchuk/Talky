@@ -13,8 +13,6 @@ class Category(models.Model):
     def save(self, *args, **kwargs):
         if not self.slug:
             base = slugify(self.title)
-            # If slugify returns an empty string (e.g. title contains only non-ASCII characters),
-            # fallback to a short uuid to ensure slug is not empty.
             if not base:
                 base = uuid4().hex[:8]
             slug = base
@@ -37,7 +35,6 @@ class Post(models.Model):
     title = models.CharField(max_length=200)
     text = models.TextField()
     created_at = models.DateTimeField(auto_now_add=True)
-    # Лайки поста
     likes = models.ManyToManyField(
         User, related_name="liked_posts", blank=True
     )

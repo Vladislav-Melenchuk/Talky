@@ -31,11 +31,9 @@ def post_detail(request, pk):
     comments = post.comments.select_related("author").all()
 
     if request.method == "POST":
-        # Любые действия с постом/комментами требуют авторизации
         if not request.user.is_authenticated:
             return redirect("login")
 
-        # Лайк поста
         if "like_post" in request.POST:
             if request.user in post.likes.all():
                 post.likes.remove(request.user)
@@ -43,7 +41,6 @@ def post_detail(request, pk):
                 post.likes.add(request.user)
             return redirect("post_detail", pk=post.pk)
 
-        # Удаление поста
         if "delete_post" in request.POST:
             if request.user == post.author or request.user.is_staff:
                 category_slug = post.category.slug
@@ -51,7 +48,6 @@ def post_detail(request, pk):
                 return redirect("category_detail", slug=category_slug)
             return redirect("post_detail", pk=post.pk)
 
-        # Лайк комментария
         if "like_comment" in request.POST:
             comment_id = request.POST.get("comment_id")
             comment = get_object_or_404(Comment, pk=comment_id, post=post)
@@ -61,7 +57,6 @@ def post_detail(request, pk):
                 comment.likes.add(request.user)
             return redirect("post_detail", pk=post.pk)
 
-        # Удаление комментария
         if "delete_comment" in request.POST:
             comment_id = request.POST.get("comment_id")
             comment = get_object_or_404(Comment, pk=comment_id, post=post)
@@ -69,7 +64,6 @@ def post_detail(request, pk):
                 comment.delete()
             return redirect("post_detail", pk=post.pk)
 
-        # Добавление нового комментария
         form = CommentForm(request.POST)
         if form.is_valid():
             new_comment = form.save(commit=False)
@@ -106,9 +100,6 @@ def category_create(request):
 
 @login_required(login_url="login")
 def post_create(request, slug):
-    """
-    Создание поста в конкретной категории.
-    """
     category = get_object_or_404(Category, slug=slug)
 
     if request.method == "POST":
@@ -133,9 +124,8 @@ def post_create(request, slug):
 def category_delete(request, slug):
     category = get_object_or_404(Category, slug=slug)
     if request.method == "POST":
-        # Кто может удалять категорию — здесь пусть только staff
         if request.user.is_staff:
-            category.delete()  # посты и комментарии удалятся каскадом
+            category.delete()  
             return redirect("categories_page")
         messages.error(request, "У вас нет прав на удаление категории.")
         return redirect("category_detail", slug=slug)
