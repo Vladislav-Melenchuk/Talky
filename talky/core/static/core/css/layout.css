@@ -1,0 +1,100 @@
+/* Header */
+header {
+    width: 100%;
+    background-color: #FFFFFF;
+    /* remove the hard border; keep a subtle shadow for separation */
+    border-bottom: none;
+    box-shadow: 0 6px 30px rgba(0,0,0,0.04); /* мягкая тень */
+    padding: 1rem 0;
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    transition: all 0.3s ease;
+}
+
+header:hover { box-shadow: 0 8px 36px rgba(0,0,0,0.05); }
+
+
+.header-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.header-right {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.logo {
+    font-size: 1.8rem;
+    font-weight: bold;
+    color: #8B5CF6;
+    transition: transform 0.3s ease;
+}
+
+.logo:hover { transform: scale(1.1); }
+
+nav ul {
+    display: flex;
+    list-style: none;
+    gap: 1.5rem;
+}
+
+nav ul li a {
+    color: #2E2E2E;
+    font-weight: 500;
+    position: relative;
+    transition: color 0.3s ease;
+}
+
+nav ul li a::after {
+    content: '';
+    display: block;
+    width: 0;
+    height: 2px;
+    background: #8B5CF6;
+    transition: width 0.3s;
+}
+
+nav ul li a:hover {
+    color: #8B5CF6;
+}
+
+nav ul li a:hover::after { width: 100%; }
+
+/* Login button uses base.css variables; no layout-specific override */
+
+/* Mobile nav toggle */
+.nav-toggle {
+    display: none; /* hidden on desktop */
+    background: transparent;
+    border: none;
+    font-size: 1.4rem;
+    cursor: pointer;
+}
+
+@media(max-width: 768px) {
+    .nav-toggle { display: block; }
+    nav.nav-center { display: none; position: absolute; left: 0; right: 0; top: 64px; background: #fff; padding: 12px 20px; box-shadow: 0 8px 30px rgba(0,0,0,0.08); }
+    nav.nav-center.open { display: block; }
+    nav.nav-center ul { flex-direction: column; gap: 12px; }
+    .header-container { flex-direction: column; align-items: stretch; gap: 12px; }
+    .logo { margin-left: 8px; }
+}
+
+/* Footer */
+footer {
+    background: #FFFFFF;
+    padding: 2rem 0;
+    text-align: center;
+    box-shadow: 0 -8px 25px rgba(0,0,0,0.05);
+    animation: fadeIn 1s ease;
+    box-shadow: none !important;
+    margin-top: 0 !important; /* Убираем верхний отступ */
+}
+
+main {
+    min-height: 100vh !important; /* Чтобы футер не оставался далеко ниже */
+}

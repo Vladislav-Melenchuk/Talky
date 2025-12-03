@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Создать категорию — Talky{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'forum/css/category_create.css' %}">
+{% endblock %}
+
+{% block content %}
+
+<div class="category-wrapper fade-up">
+
+    <h2 class="title">Создание категории</h2>
+
+    <div class="create-card">
+        <form method="post" enctype="multipart/form-data" class="create-form">
+            {% csrf_token %}
+
+            <div class="form-grid">
+                {{ form.as_p }}
+            </div>
+
+            <button class="submit-btn" type="submit">Создать категорию</button>
+        </form>
+    </div>
+</div>
+
+{% endblock %}

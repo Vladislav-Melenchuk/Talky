@@ -1,0 +1,151 @@
+
+
+/* Контейнер страницы */
+.forum-container {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+
+/* ======= Главный заголовок ======= */
+.forum-title {
+    font-size: 42px;
+    font-weight: 800;
+    text-align: center;
+    margin-bottom: 40px;
+    letter-spacing: -0.6px;
+    background: linear-gradient(90deg, #8b5cf6, #6d28d9);
+    -webkit-background-clip: text;
+    color: transparent;
+}
+
+
+/* Если постов нет */
+.forum-empty {
+    text-align: center;
+    font-size: 18px;
+    color: var(--muted);
+    margin-top: 20px;
+}
+
+
+/* ======= Сетка карточек ======= */
+.forum-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 28px;
+    margin-top: 20px;
+}
+
+
+/* ======= Карточки ======= */
+.forum-card {
+    background: var(--card);
+    border-radius: 18px;
+    padding: 24px;
+    box-shadow: 0 6px 20px rgba(0,0,0,0.06);
+    border: 1px solid rgba(0,0,0,0.05);
+    transition: 0.25s ease;
+    display: flex;
+    flex-direction: column;
+    min-height: 180px;
+}
+
+.forum-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 12px 30px rgba(0,0,0,0.12);
+}
+
+
+/* Заголовок внутри карточки */
+.forum-card h3 {
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--text);
+    margin-bottom: 12px;
+    letter-spacing: -0.3px;
+}
+
+
+/* Короткое описание */
+.post-text-short {
+    font-size: 15px;
+    color: var(--muted);
+    margin-bottom: 18px;
+    line-height: 1.45;
+}
+
+
+/* Мета-информация */
+.forum-card .meta {
+    font-size: 13px;
+    color: var(--muted);
+    margin-top: auto;
+    margin-bottom: 15px;
+}
+
+
+/* ======= Кнопка "Перейти" ======= */
+.forum-btn {
+    display: inline-block;
+    padding: 10px 18px;
+    border-radius: 10px;
+    background: linear-gradient(90deg, #8b5cf6, #6d28d9);
+    color: #fff;
+    font-weight: 600;
+    text-decoration: none;
+    text-align: center;
+    transition: 0.25s ease;
+}
+
+.forum-btn:hover {
+    transform: translateY(-2px);
+    filter: brightness(1.15);
+}
+
+
+/* Усиление стилей внутри контейнера, чтобы глобальные CSS не перебивали */
+.forum-container * {
+    font-family: inherit;
+}
+
+
+/* ============= Comments (если будут нужны) ============= */
+
+.comments-block {
+    margin-top: 35px;
+}
+
+.comment-card {
+    background: var(--card);
+    border-radius: 12px;
+    padding: 14px 18px;
+    margin-bottom: 12px;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.05);
+}
+
+.comment-actions {
+    margin-top: 8px;
+}
+
+.like-btn {
+    margin-right: 8px;
+}
+
+.danger-btn {
+    background: #ef4444;
+    color: white;
+    border-radius: 6px;
+    padding: 6px 12px;
+    border: none;
+    cursor: pointer;
+}
+
+.danger-btn:hover {
+    background: #dc2626;
+}
+
+.comment-form {
+    margin-top: 25px;
+}

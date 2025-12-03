@@ -1,0 +1,42 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Профиль — {{ user.username }}{% endblock %}
+
+{% block content %}
+<div class="profile-container">
+
+    <div class="profile-header">
+        <div class="avatar-wrapper">
+            <a href="{% url 'edit_avatar' %}" class="avatar-link" title="Изменить аватар">
+            {% if user.profile.avatar %}
+                <img src="{{ user.profile.avatar.url }}" alt="Avatar" class="avatar">
+            {% else %}
+                <div class="avatar avatar-placeholder">👤</div>
+            {% endif %}
+            </a>
+        </div>
+
+        <div class="profile-info">
+            <h2 class="profile-name">{{ user.first_name }} {{ user.last_name }}</h2>
+            <p class="profile-username">@{{ user.username }}</p>
+            <p class="profile-email">{{ user.email }}</p>
+
+            <p class="profile-birthdate">
+                <strong>Дата рождения:</strong>
+                {% if user.profile.birth_date %}
+                    {{ user.profile.birth_date }}
+                {% else %}
+                    <span class="placeholder">Не указана</span>
+                {% endif %}
+            </p>
+        </div>
+    </div>
+
+        <div class="profile-actions">
+        <a href="{% url 'edit_profile' %}" class="btn primary-btn">Изменить профиль</a>
+        <a href="{% url 'change_password' %}" class="btn secondary-btn">Сменить пароль</a>
+    </div>
+
+</div>
+{% endblock %}

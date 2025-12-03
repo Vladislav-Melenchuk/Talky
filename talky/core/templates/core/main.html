@@ -1,0 +1,61 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Главная — Talky{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'core/css/home.css' %}">
+{% endblock %}
+
+{% block content %}
+
+<!-- ===== HERO БЛОК ===== -->
+<section class="hero">
+  <div class="container">
+    <h2>Добро пожаловать в Talky!</h2>
+    <p>
+      Общайтесь, создавайте посты и делитесь идеями в современном уютном форуме.
+    </p>
+    <div class="hero-actions">
+      <a href="{% url 'posts_page' %}" class="btn btn--primary">Смотреть посты</a>
+    </div>
+  </div>
+</section>
+
+<!-- ===== СПИСОК КАТЕГОРИЙ ===== -->
+<section class="categories">
+  <div class="container">
+    <h3 class="section-title">Категории</h3>
+
+    <div class="category-grid">
+      {% for category in categories %}
+      <div class="category-card">
+        {% if category.image %}
+        <img src="{{ category.image.url }}" alt="{{ category.title }}">
+        {% else %}
+        <img src="{% static 'core/img/default-category.png' %}" alt="default">
+        {% endif %}
+
+        <h4>{{ category.title }}</h4>
+        <p>{{ category.description|truncatewords:20 }}</p>
+
+        {% if category.slug %}
+        <a href="{% url 'category_detail' category.slug %}" class="btn purple-btn">
+        {% else %}
+        <a class="btn purple-btn disabled" title="Category has no valid slug yet">Перейти</a>
+        {% endif %}
+          Перейти
+        </a>
+      </div>
+      {% empty %}
+      <p>Категорий пока нет.</p>
+      {% endfor %}
+    </div>
+
+    <div class="center">
+      <a href="{% url 'category_create' %}" class="btn purple-btn">Создать категорию</a>
+    </div>
+  </div>
+</section>
+
+{% endblock %}
